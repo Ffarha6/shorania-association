@@ -194,6 +194,7 @@ ADMIN_PERMISSION_MODULES = [
     ('members', 'الأعضاء والاشتراكات'),
     ('donations', 'التبرعات'),
     ('quran', 'تحفيظ القرآن'),
+    ('transport', 'نقل الموتى'),
     ('content', 'الأخبار والمحتوى'),
     ('reports', 'التقارير'),
     ('settings', 'الإعدادات'),

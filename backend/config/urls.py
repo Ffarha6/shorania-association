@@ -10,5 +10,7 @@ urlpatterns = [
     path('api/programs/', include('programs.urls')),
     path('api/quran/', include('quran.urls')),
     path('api/donations/', include('donations.urls')),
-    path('api/members/', include('members.urls'))
+    path('api/members/', include('members.urls')),
+    path('api/finance/', include('finance.urls')),
+    path('api/transport/', include('transport.urls')),
 ]

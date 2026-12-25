@@ -34,6 +34,8 @@ class Cycle(models.Model):
                                 related_name='cycles', verbose_name='البرنامج')
     name = models.CharField('اسم الدورة', max_length=100)
     starts_on = models.DateField('تاريخ البداية')
+    package_value = models.DecimalField('قيمة الشنطة', max_digits=8, decimal_places=2,
+                                        null=True, blank=True)
     is_open = models.BooleanField('مفتوحة', default=True)
 
     class Meta:
@@ -91,7 +93,7 @@ class Enrollment(models.Model):
 
 
 class CycleMember(models.Model):
-    """قائمة الدورة، وبتفضل محفوظة حتى لو الاستحقاق اتغير"""
+    """قايمة الدورة، وبتفضل محفوظة حتى لو الاستحقاق اتغير"""
     cycle = models.ForeignKey(Cycle, on_delete=models.CASCADE, related_name='members')
     enrollment = models.ForeignKey(Enrollment, on_delete=models.PROTECT, related_name='cycles')
 

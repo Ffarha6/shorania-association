@@ -15,7 +15,7 @@ class CycleSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Cycle
-        fields = ['id', 'program', 'name', 'starts_on', 'is_open']
+        fields = ['id', 'program', 'name', 'starts_on', 'package_value', 'is_open']
 
     def validate_program(self, program):
         if program.kind != 'seasonal':
