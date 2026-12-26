@@ -51,7 +51,7 @@ function Login() {
           <Button type="submit" className="h-12 rounded-full text-base font-extrabold">دخول</Button>
           {message && <p role="status" className="text-center text-sm font-semibold text-muted-foreground">{message}</p>}
           <p className="text-center text-sm">
-            لسه مش عضو؟ <Link to="/membership" className="font-bold text-primary underline">سجّل عضويتك</Link>
+           معندكش حساب؟ <Link to="/register" className="font-bold text-primary underline">إنشاء حساب جديد</Link>
           </p>
         </form>
       </section>

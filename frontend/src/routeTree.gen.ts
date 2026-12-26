@@ -18,6 +18,7 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as MembershipRouteImport } from './routes/membership'
 import { Route as NewsRouteImport } from './routes/news'
 import { Route as QuranRouteImport } from './routes/quran'
+import { Route as RegisterRouteImport } from './routes/register'
 import { Route as RequestHelpRouteImport } from './routes/request-help'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as VolunteerRouteImport } from './routes/volunteer'
@@ -69,6 +70,11 @@ const QuranRoute = QuranRouteImport.update({
   path: '/quran',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RegisterRoute = RegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RequestHelpRoute = RequestHelpRouteImport.update({
   id: '/request-help',
   path: '/request-help',
@@ -105,6 +111,7 @@ export interface FileRoutesByFullPath {
   '/membership': typeof MembershipRoute
   '/news': typeof NewsRoute
   '/quran': typeof QuranRoute
+  '/register': typeof RegisterRoute
   '/request-help': typeof RequestHelpRoute
   '/services': typeof ServicesRoute
   '/volunteer': typeof VolunteerRoute
@@ -121,6 +128,7 @@ export interface FileRoutesByTo {
   '/membership': typeof MembershipRoute
   '/news': typeof NewsRoute
   '/quran': typeof QuranRoute
+  '/register': typeof RegisterRoute
   '/request-help': typeof RequestHelpRoute
   '/services': typeof ServicesRoute
   '/volunteer': typeof VolunteerRoute
@@ -138,6 +146,7 @@ export interface FileRoutesById {
   '/membership': typeof MembershipRoute
   '/news': typeof NewsRoute
   '/quran': typeof QuranRoute
+  '/register': typeof RegisterRoute
   '/request-help': typeof RequestHelpRoute
   '/services': typeof ServicesRoute
   '/volunteer': typeof VolunteerRoute
@@ -156,6 +165,7 @@ export interface FileRouteTypes {
     | '/membership'
     | '/news'
     | '/quran'
+    | '/register'
     | '/request-help'
     | '/services'
     | '/volunteer'
@@ -172,6 +182,7 @@ export interface FileRouteTypes {
     | '/membership'
     | '/news'
     | '/quran'
+    | '/register'
     | '/request-help'
     | '/services'
     | '/volunteer'
@@ -188,6 +199,7 @@ export interface FileRouteTypes {
     | '/membership'
     | '/news'
     | '/quran'
+    | '/register'
     | '/request-help'
     | '/services'
     | '/volunteer'
@@ -205,6 +217,7 @@ export interface RootRouteChildren {
   MembershipRoute: typeof MembershipRoute
   NewsRoute: typeof NewsRoute
   QuranRoute: typeof QuranRoute
+  RegisterRoute: typeof RegisterRoute
   RequestHelpRoute: typeof RequestHelpRoute
   ServicesRoute: typeof ServicesRoute
   VolunteerRoute: typeof VolunteerRoute
@@ -277,6 +290,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof QuranRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/request-help': {
       id: '/request-help'
       path: '/request-help'
@@ -325,6 +345,7 @@ const rootRouteChildren: RootRouteChildren = {
   MembershipRoute: MembershipRoute,
   NewsRoute: NewsRoute,
   QuranRoute: QuranRoute,
+  RegisterRoute: RegisterRoute,
   RequestHelpRoute: RequestHelpRoute,
   ServicesRoute: ServicesRoute,
   VolunteerRoute: VolunteerRoute,
