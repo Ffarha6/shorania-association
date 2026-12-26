@@ -3,6 +3,7 @@ import { useState } from "react";
 
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { Button } from "@/components/ui/button";
+import { api } from "@/lib/api";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/login")({
@@ -19,9 +20,23 @@ function Login() {
       <section className="wrap flex justify-center py-16">
         <form
           className="grid w-full max-w-md gap-5 rounded-3xl border border-border bg-card p-8 shadow-soft"
-          onSubmit={(e) => {
+          onSubmit={async (e) => {
             e.preventDefault();
-            setMessage("تسجيل الدخول لسه مش متوصل بالسيرفر.");
+            const form = new FormData(e.currentTarget);
+            setMessage("جاري تسجيل الدخول...");
+            try {
+              const user = await api<{ token: string; is_staff: boolean; message: string }>("/api/auth/login/", {
+                method: "POST",
+                body: JSON.stringify({
+                  identifier: String(form.get("username")).trim(),
+                  password: form.get("password"),
+                }),
+              });
+              localStorage.setItem("token", user.token);
+              setMessage(user.is_staff ? `${user.message} (أدمن)` : user.message);
+            } catch (err) {
+              setMessage((err as Error).message);
+            }
           }}
         >
           <h1 className="text-center text-3xl font-extrabold text-primary">تسجيل الدخول</h1>
