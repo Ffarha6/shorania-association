@@ -33,7 +33,7 @@ function Login() {
                 }),
               });
               localStorage.setItem("token", user.token);
-              setMessage(user.is_staff ? `${user.message} (أدمن)` : user.message);
+              if (user.is_staff) window.location.assign("/admin"); else setMessage(user.message);
             } catch (err) {
               setMessage((err as Error).message);
             }

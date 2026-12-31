@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AdminRouteImport } from './routes/admin'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DonateRouteImport } from './routes/donate'
 import { Route as HamletsRouteImport } from './routes/hamlets'
@@ -22,6 +23,9 @@ import { Route as RegisterRouteImport } from './routes/register'
 import { Route as RequestHelpRouteImport } from './routes/request-help'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as VolunteerRouteImport } from './routes/volunteer'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminSectionRouteImport } from './routes/admin.$section'
+import { Route as AdminAdminsRouteImport } from './routes/admin.admins'
 import { Route as CampaignsIndexRouteImport } from './routes/campaigns.index'
 import { Route as CampaignsIdRouteImport } from './routes/campaigns.$id'
 
@@ -33,6 +37,11 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -90,6 +99,21 @@ const VolunteerRoute = VolunteerRouteImport.update({
   path: '/volunteer',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminSectionRoute = AdminSectionRouteImport.update({
+  id: '/$section',
+  path: '/$section',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminAdminsRoute = AdminAdminsRouteImport.update({
+  id: '/admins',
+  path: '/admins',
+  getParentRoute: () => AdminRoute,
+} as any)
 const CampaignsIndexRoute = CampaignsIndexRouteImport.update({
   id: '/campaigns/',
   path: '/campaigns/',
@@ -104,6 +128,7 @@ const CampaignsIdRoute = CampaignsIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/admin': typeof AdminRouteWithChildren
   '/contact': typeof ContactRoute
   '/donate': typeof DonateRoute
   '/hamlets': typeof HamletsRoute
@@ -115,7 +140,10 @@ export interface FileRoutesByFullPath {
   '/request-help': typeof RequestHelpRoute
   '/services': typeof ServicesRoute
   '/volunteer': typeof VolunteerRoute
+  '/admin/$section': typeof AdminSectionRoute
+  '/admin/admins': typeof AdminAdminsRoute
   '/campaigns/$id': typeof CampaignsIdRoute
+  '/admin/': typeof AdminIndexRoute
   '/campaigns/': typeof CampaignsIndexRoute
 }
 export interface FileRoutesByTo {
@@ -132,13 +160,17 @@ export interface FileRoutesByTo {
   '/request-help': typeof RequestHelpRoute
   '/services': typeof ServicesRoute
   '/volunteer': typeof VolunteerRoute
+  '/admin/$section': typeof AdminSectionRoute
+  '/admin/admins': typeof AdminAdminsRoute
   '/campaigns/$id': typeof CampaignsIdRoute
+  '/admin': typeof AdminIndexRoute
   '/campaigns': typeof CampaignsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/admin': typeof AdminRouteWithChildren
   '/contact': typeof ContactRoute
   '/donate': typeof DonateRoute
   '/hamlets': typeof HamletsRoute
@@ -150,7 +182,10 @@ export interface FileRoutesById {
   '/request-help': typeof RequestHelpRoute
   '/services': typeof ServicesRoute
   '/volunteer': typeof VolunteerRoute
+  '/admin/$section': typeof AdminSectionRoute
+  '/admin/admins': typeof AdminAdminsRoute
   '/campaigns/$id': typeof CampaignsIdRoute
+  '/admin/': typeof AdminIndexRoute
   '/campaigns/': typeof CampaignsIndexRoute
 }
 export interface FileRouteTypes {
@@ -158,6 +193,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/admin'
     | '/contact'
     | '/donate'
     | '/hamlets'
@@ -169,7 +205,10 @@ export interface FileRouteTypes {
     | '/request-help'
     | '/services'
     | '/volunteer'
+    | '/admin/$section'
+    | '/admin/admins'
     | '/campaigns/$id'
+    | '/admin/'
     | '/campaigns/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -186,12 +225,16 @@ export interface FileRouteTypes {
     | '/request-help'
     | '/services'
     | '/volunteer'
+    | '/admin/$section'
+    | '/admin/admins'
     | '/campaigns/$id'
+    | '/admin'
     | '/campaigns'
   id:
     | '__root__'
     | '/'
     | '/about'
+    | '/admin'
     | '/contact'
     | '/donate'
     | '/hamlets'
@@ -203,13 +246,17 @@ export interface FileRouteTypes {
     | '/request-help'
     | '/services'
     | '/volunteer'
+    | '/admin/$section'
+    | '/admin/admins'
     | '/campaigns/$id'
+    | '/admin/'
     | '/campaigns/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  AdminRoute: typeof AdminRouteWithChildren
   ContactRoute: typeof ContactRoute
   DonateRoute: typeof DonateRoute
   HamletsRoute: typeof HamletsRoute
@@ -239,6 +286,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -318,6 +372,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VolunteerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/$section': {
+      id: '/admin/$section'
+      path: '/$section'
+      fullPath: '/admin/$section'
+      preLoaderRoute: typeof AdminSectionRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/admins': {
+      id: '/admin/admins'
+      path: '/admins'
+      fullPath: '/admin/admins'
+      preLoaderRoute: typeof AdminAdminsRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/campaigns/': {
       id: '/campaigns/'
       path: '/campaigns'
@@ -335,9 +410,24 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AdminRouteChildren {
+  AdminSectionRoute: typeof AdminSectionRoute
+  AdminAdminsRoute: typeof AdminAdminsRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminSectionRoute: AdminSectionRoute,
+  AdminAdminsRoute: AdminAdminsRoute,
+  AdminIndexRoute: AdminIndexRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  AdminRoute: AdminRouteWithChildren,
   ContactRoute: ContactRoute,
   DonateRoute: DonateRoute,
   HamletsRoute: HamletsRoute,

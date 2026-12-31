@@ -184,7 +184,7 @@ def admin_admins_stats(request):
         'new_this_month': staff.filter(
             date_joined__year=today.year, date_joined__month=today.month
         ).count(),
-        'role_counts': role_counts,
+        'role_counts': role_counts, 'roles': dict(User.ADMIN_ROLE_CHOICES),
     })
 
 

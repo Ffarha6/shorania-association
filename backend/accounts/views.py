@@ -232,6 +232,7 @@ def get_user(request):
     data = UserSerializer(request.user).data
     data['is_staff'] = request.user.is_staff
     data['is_superuser'] = request.user.is_superuser
+    data['admin_permissions'] = request.user.admin_permissions or []
     return Response(data)
 
 
