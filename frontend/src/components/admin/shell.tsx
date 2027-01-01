@@ -18,6 +18,7 @@ export const sections = [
   { id: "quran", label: "تحفيظ القرآن", perm: "quran", icon: BookOpen },
   { id: "transport", label: "نقل الموتى", perm: "transport", icon: Bus },
   { id: "finance", label: "المالية والمصروفات", perm: "reports", icon: Landmark },
+  { id: "volunteer", label: "المتطوعين", perm: "volunteers", icon: Users },
   { id: "content", label: "المحتوى والخدمات", perm: "content", icon: Globe },
   { id: "reports", label: "التقارير", perm: "reports", icon: BarChart3 },
   { id: "settings", label: "الإعدادات", perm: "settings", icon: Settings },

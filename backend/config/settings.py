@@ -37,6 +37,7 @@ INSTALLED_APPS = [
     'dashboard',
     'finance',
     'transport',
+    'volunteers',
 ]
 
 MIDDLEWARE = [
